@@ -655,12 +655,18 @@ defmodule JolaDevWeb.CoreComponents do
   attr :tags, :list, default: []
   attr :link, :string, default: nil
   attr :github_link, :string, default: nil
+  attr :tangled_link, :string, default: nil
   attr :external, :boolean, default: true
   attr :class, :string, default: nil
 
   def project_card(assigns) do
-    # Determine the primary link (prefer external link over github)
-    assigns = assign(assigns, :primary_link, assigns[:link] || assigns[:github_link])
+    # Determine the primary link (prefer external link over github or tangled)
+    assigns =
+      assign(
+        assigns,
+        :primary_link,
+        assigns[:link] || assigns[:github_link] || assigns[:tangled_link]
+      )
 
     ~H"""
     <a
@@ -682,6 +688,14 @@ defmodule JolaDevWeb.CoreComponents do
               aria-label="View on GitHub"
             >
               <.brand_icon name="github" class="w-4 h-4" />
+            </span>
+            <span
+              :if={@tangled_link}
+              onclick={"event.stopPropagation(); event.preventDefault(); window.open('#{@tangled_link}', '_blank');"}
+              class="text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative z-10 inline-flex size-8 items-center justify-center"
+              aria-label="View on Tangled"
+            >
+              <.brand_icon name="tangled" class="w-4 h-4" />
             </span>
             <span
               :if={@link}

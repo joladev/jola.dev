@@ -10,10 +10,10 @@
 #   - https://hub.docker.com/_/debian?tab=tags&page=1&name=bullseye-20231009-slim - for the release image
 #   - https://pkgs.org/ - resource for finding needed packages
 #   - Ex: hexpm/elixir:1.16.0-erlang-26.2.1-debian-bullseye-20231009-slim
-#
+
 ARG ELIXIR_VERSION=1.20.5
-ARG OTP_VERSION=29.1.2
-ARG DEBIAN_VERSION=trixie-20261027-slim
+ARG OTP_VERSION=29.2
+ARG DEBIAN_VERSION=trixie-20261123-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}@sha256:2731db9ddf9a1fdebcc3d876770f5ac7f0b3a00b1fd41728fae1d19a011a20c6"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4"

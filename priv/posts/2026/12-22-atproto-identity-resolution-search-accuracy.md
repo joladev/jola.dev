@@ -6,9 +6,9 @@
 }
 ---
 
-I’ve been running [https://typeahead.cove.town](https://typeahead.cove.town), an atproto account typeahead and identity resolution service, for more than a month now. I’ve previously written about building it, and the code that powers it is [open source](https://tangled.org/jola.dev/tern). It’s fully hosted in the EU on Hetzner and [bunny.net](https://bunny.net?ref=f0l8865b7g).
+I’ve been running my atproto account typeahead and identity resolution service at [https://typeahead.cove.town](https://typeahead.cove.town) for more than a month now. I’ve previously [written about building it](https://jola.dev/posts/tern-atproto-typeahead), and the code that powers it is [open source](https://tangled.org/jola.dev/tern). It’s fully hosted in the EU on Hetzner and [bunny.net](https://bunny.net?ref=f0l8865b7g).
 
-This blog post introduces my accuracy measurement service, [nightjar.cove.town](http://nightjar.cove.town), which runs nightly and takes a random set of input accounts and runs scenarios against [typeahead.cove.town](http://typeahead.cove.town) and other services. I’ve been using this to find bugs and improve the behavior of my service.
+This blog post introduces a typeahead and identity resolution accuracy measurement service, [nightjar.cove.town](http://nightjar.cove.town), which runs nightly and takes a random set of input accounts and runs scenarios against [typeahead.cove.town](http://typeahead.cove.town) and other services. I’ve been using this to find bugs and improve the behavior of my service.
 
 ## Staying up to date
 

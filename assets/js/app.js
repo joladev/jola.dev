@@ -90,7 +90,7 @@ function initializeShelfVotes() {
       .then(d => {
         const items = d?.data?.items ?? [];
         if (!items.length) {
-          el.innerHTML = `<a href="https://shelf.cafe/items/new?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" style="color:#b8623f;text-decoration:none">▲ post on shelf.cafe</a>`;
+          el.innerHTML = `<a href="https://shelf.cafe/items/new?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" style="color:#b8623f;text-decoration:none">▲ <span class="hidden md:inline">post on </span>shelf.cafe</a>`;
           return;
         }
         const item = el.getAttribute('data-link') === 'newest'
@@ -98,7 +98,7 @@ function initializeShelfVotes() {
           : items.reduce((a, b) => (b.vote_count > a.vote_count ? b : a));
         el.innerHTML = `
         <a href="${item.shelf_url}" target="_blank" rel="noopener noreferrer" style="color:#888;text-decoration:none">
-          ${item.vote_count || ''} <span style="color:#b8623f">▲</span> on shelf.cafe
+          ${item.vote_count || ''} <span style="color:#b8623f">▲</span> <span class="hidden md:inline">on </span>shelf.cafe
         </a>`;
       })
       .catch(() => el.remove());

@@ -18,10 +18,10 @@ Just to be clear, these SSH keys are created for the specific Yubikey you’re u
 
 ## `yubikey-agent` to the rescue
 
-Ok, first of all you need `ykman` and `yubikey-agent` `0.2.0` installed, for example using Homebrew:
+Ok, first of all you need `ykman` and `yubikey-agent` `0.2.0` installed, as well as OpenSSH 10.6, for example using Homebrew:
 
 ```bash
-brew install ykman yubikey-agent
+brew install ykman yubikey-agent openssh
 brew services start yubikey-agent
 ```
 
